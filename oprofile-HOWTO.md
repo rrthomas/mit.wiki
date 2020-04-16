@@ -6,7 +6,16 @@ As user:
 ```
 ohelp # See the available events.
 
-operf --events CPU_CLK_UNHALTED:100000,INST_RETIRED:100000,LLC_MISSES:100000,LLC_REFS:100000,BR_INST_RETIRED:100000,BR_MISS_PRED_RETIRED:100000 -- command args
+# Intel
+OPERF_EVENTS="CPU_CLK_UNHALTED:100000,INST_RETIRED:100000"
+# AMD
+OPERF_EVENTS="CPU_CLK_UNHALTED:100000,RETIRED_INSTRUCTIONS:100000"
 
-opreport --symbols `which command`
+# Run operf
+operf --events $OPERF_EVENTS -- command args
+
+# Print report
+opreport --symbols `command-binary`
+# Print report for libtool-built binary
+libtool --mode=execute opreport --symbols `command-binary`
 ```
