@@ -16,6 +16,4 @@ operf --events $OPERF_EVENTS -- command args
 
 # Print report
 opreport --symbols `command-binary`
-# Print report for libtool-built binary
-libtool --mode=execute opreport --symbols `command-binary`
 ```
